@@ -264,12 +264,11 @@ Scored on the eight checks of the system-design review used at the start, when e
 | Cache for repeated reads | No | Yes | Yes |
 | Queues for background work | No | Yes | Yes |
 | Monitoring and alerts | No | Yes | Yes: real Prometheus loaded all seven rules, and InstanceDown fired when an instance was killed |
-| Deployment strategy | No | Yes | Proxy, two instances, limits and monitoring run together natively; the image itself is not yet built, as Docker isn't on this computer |
-| **Score** | **0/10** | **10/10** | **Reaches 10 after stage 2 and a first container build** |
+| Deployment strategy | No | Yes | Yes: GitHub builds the containers, starts the whole stack and stops one instance without losing the site |
+| **Score** | **0/10** | **10/10** | **9/10**: the last point needs stage 2, a second host |
 
 ## 11. Open points
 
 1. Who it is for: portfolio, a small group or the public. Stage 1 suits the first two.
 2. A public launch needs a professional review of the crisis wording, in every language it is given in, and a legal review of the privacy page.
 3. One instance has been tested full, with 20 real calls: all connected and spoke, and the 21st was turned away politely. More than one full instance is calculated, not tested.
-4. The image is built by the deployment check workflow the first time it runs on GitHub.
