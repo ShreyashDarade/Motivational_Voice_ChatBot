@@ -1,0 +1,6 @@
+global: { scrape_interval: 15s }
+rule_files: [alert-rules.yml]
+scrape_configs:
+  - job_name: companion
+    authorization: { credentials_file: /etc/prometheus/token }
+    static_configs: [{ targets: ["app-one:8000", "app-two:8000"] }]

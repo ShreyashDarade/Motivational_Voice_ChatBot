@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Motivational Companion: AI voice companion for hard days</title>
+  <meta name="description" content="Talk or type about what you are facing, in your own language. It asks before it encourages, and runs on your own Gemini or OpenAI key.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Motivational Companion: AI voice companion for hard days">
+  <meta property="og:description" content="Talk or type about what you are facing, in your own language.">
+  <meta property="og:image" content="/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/shared/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/design-tokens.css">
+  <link rel="stylesheet" href="/shared/motion/motion.css">
+  <link rel="stylesheet" href="/site.css">
+  <script type="module" src="/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="name" href="/"><span class="name__long">Motivational </span>Companion</a>
+    <nav aria-label="Main"><a href="#voices">Voices</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></nav>
+    <a class="pill small" href="/app/">Start talking</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero">
+      <h1 id="hero" data-live>AI voice companion for hard days</h1>
+      <div class="hero__foot">
+        <p>Say what you are facing. It asks until it understands, then encourages you with your own words and leaves you one step to take.</p>
+        <div><a class="pill" href="/app/">Start talking</a><a href="#reply">Hear a reply</a></div>
+      </div>
+    </section>
+
+    <section class="night reply" id="reply" aria-labelledby="reply-title">
+      <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+      <div class="reply__inner">
+        <h2 id="reply-title">A reply, recorded in the app</h2>
+        <p class="you">Tomorrow is free. I just don't know if I can face it again.</p>
+        <p class="said" id="said">Yeah. That makes sense. Facing it again means risking that feeling again, and that’s heavy. What part feels hardest about going back—fear of the stall happening, or the pressure of needing to be ready for your mum?</p>
+        <div class="player">
+          <button type="button" id="play" aria-label="Play the reply"><span></span></button>
+          <div><b>Marin</b><time id="clock">0:00</time><p>Tap any word to jump to it</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="voices" id="voices" aria-labelledby="voices-title">
+      <h2 id="voices-title" data-live>Tap a voice to hear it</h2>
+      <div class="names">
+        <button type="button" data-voice="marin">Marin</button><button type="button" data-voice="aoede">Aoede</button>
+        <button type="button" data-voice="cedar">Cedar</button><button type="button" data-voice="sulafat">Sulafat</button>
+        <button type="button" data-voice="sage">Sage</button><button type="button" data-voice="gacrux">Gacrux</button>
+        <button type="button" data-voice="ballad">Ballad</button><button type="button" data-voice="charon">Charon</button>
+      </div>
+      <p>Eight of the 40 you can choose from. Each speaks through OpenAI or Google Gemini, on your own key.</p>
+    </section>
+
+    <section class="languages" aria-labelledby="languages-title">
+      <h2 id="languages-title">Speaks the language you think in</h2>
+      <p class="phrase" id="phrase" aria-live="polite">What are you facing today?</p>
+      <div class="tongues" role="group" aria-label="Show the question in">
+        <button type="button" aria-pressed="true" data-lang="en" data-say="What are you facing today?">English</button>
+        <button type="button" aria-pressed="false" data-lang="hi" data-say="आज आप किस मुश्किल का सामना कर रहे हैं?" lang="hi">हिन्दी</button>
+        <button type="button" aria-pressed="false" data-lang="es" data-say="¿A qué te enfrentas hoy?" lang="es">Español</button>
+        <button type="button" aria-pressed="false" data-lang="ta" data-say="இன்று எதை எதிர்கொள்கிறீர்கள்?" lang="ta">தமிழ்</button>
+      </div>
+    </section>
+
+    <section class="privacy" id="privacy" aria-label="Privacy">
+      <h2 class="statement" id="statement">Your key stays in your tab. Your talks stay in your browser. Your words pass through to Google or OpenAI, and our server keeps none of them.</h2>
+      <a href="/privacy.html">Read what happens to your words</a>
+    </section>
+
+    <section class="safety" id="safety" aria-labelledby="safety-title">
+      <h2 id="safety-title">When you are at risk, it points you to people</h2>
+      <div><p>It stops encouraging, asks whether you are safe, and opens a list of helplines by country. It is software, so it can miss things. In danger, call your local emergency number first.</p>
+      <a href="https://findahelpline.com/" rel="noreferrer">Find a helpline in your country</a></div>
+    </section>
+
+    <section class="questions" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Questions about keys and cost</h2>
+      <dl>
+        <div><dt>What does it cost?</dt><dd>We charge nothing. Google or OpenAI bills your key for what you use, at their own prices.</dd></div>
+        <div><dt>Is it therapy?</dt><dd>No. It is an AI that listens and encourages. It doesn't diagnose, advise on medicine or replace a professional.</dd></div>
+        <div><dt>Can I use it without a microphone?</dt><dd>Yes. Type, and it answers in text. You can switch to voice later in the same talk.</dd></div>
+        <div><dt>Can I delete a talk?</dt><dd>Yes, one at a time or all at once. They exist only in your browser.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="night close">
+    <a href="/app/" data-live>Start talking</a>
+    <p>You need a Gemini or OpenAI key and a minute to set up.</p>
+    <div><span>© 2027 Motivational Companion</span><a href="/privacy.html">Privacy</a><span>Product names are trademarks of their owners</span></div>
+  </footer>
+</body>
+</html>

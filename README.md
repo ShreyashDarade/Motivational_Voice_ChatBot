@@ -1,182 +1,59 @@
-# 🎙️ Gemini Live Motivational Voice Companion
+# Motivational Companion
 
-> **Production Grade • Low Latency • Real-Time Voice AI • Zero External Dependencies**
+Talk through something hard, by voice or by typing, in your own language. You bring your own Google Gemini or OpenAI key and choose from the voice models it can use.
 
-A high-performance, server-side voice AI application powered by **Google's Gemini 2.5 Flash Live API**. This project facilitates a real-time, bi-directional voice conversation with an empathetic "Motivational Speaker" persona. It features a stunning glassmorphism UI, ultra-low latency architecture, and a robust audio processing pipeline.
+It is an AI, not a therapist or a crisis service. If you might be in danger, call your local emergency number or find a helpline at [findahelpline.com](https://findahelpline.com/).
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.109-green)
-![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-orange)
-![Voice](<https://img.shields.io/badge/Voice-Aoede%20(Female)-purple>)
+## Run it
 
----
-
-## ✨ Key Features
-
-### 🧠 Advanced AI Persona
-
-- **Deeply Motivational**: The AI is engineered to be an uplifting companion, capable of delivering elaborate, powerful, and moving speeches.
-- **Empathy First**: The interaction flow is designed to first understand the user's struggle ("What challenge are you facing?") before offering tailored advice.
-- **Multi-Lingual Support**: seamless language switching. The bot asks for your preferred language at the start and adapts instantly.
-
-### ⚡ Technical Excellence
-
-- **Ultra-Low Latency**: Direct WSS implementation with an average **300-500ms** voice-to-voice response time.
-- **Real-Time Monitoring**: Built-in latency tracker in the UI (Ping/Pong RTT) with color-coded health indicators (Green/Yellow/Red).
-- **High-Fidelity Audio**:
-  - **Input**: 48kHz Web Audio API capture via custom AudioWorklet.
-  - **Processing**: Server-side `scipy` resampling (48kHz $\rightarrow$ 24kHz) for optimal model compatibility.
-  - **Output**: 24kHz PCM high-fidelity playback.
-
-### 💎 Premium Frontend
-
-- **Glassmorphism UI**: Modern, translucent design with dynamic background pulses and hovering cards.
-- **Audio Visualizer**: Real-time frequency analysis on HTML5 Canvas.
-- **Responsive**: Works independently per tab, allowing multiple concurrent sessions.
-
----
-
-## 🏗️ Architecture
-
-```mermaid
-graph TD
-    Client[Client Browser] <-->|AudioWorklet PCM Int16| WebSocket[FastAPI WebSocket /ws/chat]
-    WebSocket <-->|Async Stream| AudioService[Audio Processor Resampling]
-    WebSocket <-->|WSS JSON B64| Gemini[Google Gemini Live API]
-
-    subgraph "Server Side"
-    WebSocket
-    AudioService
-    end
-
-    subgraph "Features"
-    Latency[Latency Monitor]
-    Resampler[Scipy Resampler]
-    end
-
-    AudioService --> Resampler
-    WebSocket --> Latency
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Python 3.10+** installed on your system.
-- A **Google Gemini API Key**. Get one [here](https://aistudio.google.com/).
-
-### 1. Installation
-
-Clone the repository and navigate to the project folder:
+You need Python 3.11 or newer and a key from [Google AI Studio](https://aistudio.google.com/apikey) or [OpenAI](https://platform.openai.com/api-keys).
 
 ```bash
-git clone https://github.com/ShreyashDarade/gemini-voice-bot.git
-cd Gemini_Voice_ChatBot
-```
-
-Create a virtual environment (recommended):
-
-```bash
-python -m venv venv
-# Windows
-.\venv\Scripts\activate
-# Linux/Mac
-source venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Configuration
-
-Create a `.env` file in the root directory:
-
-```env
-GEMINI_API_KEY=your_actual_api_key_here
-```
-
-### 3. Running the Application
-
-We have included a startup script that handles the server and browser launch automatically.
-
-```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows
+source .venv/bin/activate         # macOS, Linux
+pip install -r backend/requirements.txt
 python run.py
 ```
 
-- **Server**: Starts at `http://localhost:8000`
-- **Browser**: Automatically opens the UI.
+The website opens at http://localhost:8000, where you can hear the voices without a key. Press **Start talking** for the app: choose a provider, paste your key, choose a voice model, and tap a voice to hear it.
 
----
+Use `python run.py --port 8080` for another port, or `--reload` while changing code.
 
-## 📂 Project Structure
+## What happens to your key and your words
 
-```text
-Gemini_Voice_ChatBot/
-├── app/
-│   ├── api/
-│   │   └── websocket.py    # Core WebSocket Logic (Ping/Pong + Audio routing + Handshake)
-│   ├── core/
-│   │   └── config.py       # Configuration, System Prompts, & Audio Constants
-│   ├── services/
-│   │   ├── audio_utils.py  # PCM Resampling (NumPy/SciPy)
-│   │   └── gemini_service.py # Gemini Protocol Implementation (Send/Receive/Init)
-│   ├── static/
-│   │   ├── index.html      # Frontend (HTML/CSS/JS + Visualizer)
-│   │   └── pcm-processor.js # AudioWorklet for Mic Capture
-│   └── main.py             # FastAPI Entry Point
-├── run.py                  # Startup Script (Auto-launch)
-├── requirements.txt        # Python Dependencies
-└── .env                    # Secrets (API Key)
+- Your key stays in the browser tab until you close it. The server passes it to your provider and doesn't save or log it.
+- Your talks are saved only in your browser, where you can delete them.
+- Google or OpenAI receives what you say, answers it, checks it for signs of risk, and bills you.
+
+## Put it online
+
+Microphones need HTTPS, which the included setup provides. On a server with Docker and a domain pointing to it:
+
+```bash
+export DOMAIN=companion.example.com METRICS_TOKEN=$(openssl rand -hex 24)
+docker compose -f deploy/docker-compose.yml up -d --build
 ```
 
----
+This runs two copies of the app, enough for about 40 calls at once. It needs Docker Compose 2.23 or newer. Read [operations](docs/high-level-design.md#8-operations) before updating it.
 
-## 🔧 Customization
+## If something goes wrong
 
-### Changing the Voice
+| What you see | Try |
+|---|---|
+| "didn't accept this key" | Copy the whole key again and check the right provider is chosen |
+| "out of credit or over its limit" | Wait a minute, choose another model, or check billing with your provider |
+| "The microphone is blocked" | Allow it in the browser's site settings. Away from localhost the page must use https |
+| It hears itself | Use headphones |
 
-The default voice is set to **"Aoede"** (Female). To change it, you can simply update your `.env` file or modify `app/core/config.py`:
+## Documentation
 
-```env
-GEMINI_VOICE=Puck
-```
+| Document | For |
+|---|---|
+| [High-level design](docs/high-level-design.md) | Requirements, capacity, architecture, reliability |
+| [Low-level design](docs/low-level-design.md) | API, call protocol, modules, settings |
+| [Use cases](docs/use-cases.md) | What people do, step by step |
+| [AI safety design](docs/ai-safety-design.md) | Prompts, guardrails, attacks, results |
+| [Product](docs/PRODUCT.md) and [Design](docs/DESIGN.md) | Who it is for, how it looks |
 
-Supported voices: `Puck`, `Charon`, `Kore`, `Fenrir`, `Aoede`.
-
-### Modifying the Persona
-
-To change how the bot behaves, edit the `SYSTEM_PROMPT` in `app/core/config.py`.
-
-```python
-SYSTEM_PROMPT = """
-You are a highly technical coding assistant...
-"""
-```
-
----
-
-## ❓ Troubleshooting
-
-**Q: I hear an echo.**
-
-- **A**: Ensure you are using headphones. The `echoCancellation` flag is active, but hardware isolation is best for voice bots.
-
-**Q: "Connection Error" on start.**
-
-- **A**: Verify your `GEMINI_API_KEY` in `.env` is correct and has access to the model specified in `app/core/config.py` (Default: `gemini-2.5-flash-native-audio-preview-12-2025`).
-
-**Q: The latency is high (>1000ms).**
-
-- **A**: Check your internet connection. The "Latency" indicator in the UI shows the network RTT. Audio processing adds minimal overhead (~20ms).
-
----
-
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
+Mona Sans by GitHub and Anek by Ek Type, both SIL Open Font License. Icons by Lucide. Product names and logos are trademarks of their owners.

@@ -1,0 +1,7 @@
+/* Letters that swell, and words that rise as they are heard. Used by the website and the app. */
+.drawn__line { display: block; white-space: pre; }
+/* A heard word rises and settles */
+.word { display: inline-block; color: var(--faint); transition: color .25s; will-change: translate; }
+.word.lit { color: inherit; animation: heard .55s cubic-bezier(.34, 1.5, .5, 1); }
+@keyframes heard { from { transform: translateY(.16em) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .word.lit { animation: none; } }

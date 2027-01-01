@@ -5,7 +5,7 @@ __pycache__/
 
 # C extensions
 *.so
-
+.taste-skill/
 # Distribution / packaging
 .Python
 build/

@@ -1,0 +1,41 @@
+name: Deployment check
+
+# Builds the real containers and starts the whole stack. Runs when something deployable changes.
+on:
+  push:
+    paths: ["backend/**", "frontend/**", "deploy/**", ".dockerignore", ".github/workflows/deployment_check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  start-the-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DOMAIN: localhost
+      METRICS_TOKEN: only-for-this-check
+      COMPOSE_FILE: deploy/docker-compose.yml
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up -d --build --wait --wait-timeout 120 app-one app-two redis && docker compose up -d
+      - name: The page loads over HTTPS and metrics stay private
+        run: |
+          curl -ksS --retry 15 --retry-delay 2 --retry-all-errors --fail https://localhost/ | grep -q "Motivational Companion"
+          test "$(curl -ks -o /dev/null -w '%{http_code}' https://localhost/metrics)" = 404
+      - name: Prometheus reads both instances and accepts the alerts
+        run: |
+          for i in $(seq 20); do
+            up=$(curl -s 'http://localhost:9090/api/v1/query?query=sum(up)' | grep -o '"2"' || true)
+            [ -n "$up" ] && break; sleep 3
+          done
+          test -n "$up"
+          curl -s http://localhost:9090/api/v1/rules | grep -q InstanceDown
+      - name: One instance can stop without taking the site down
+        run: |
+          docker compose stop app-one
+          for i in $(seq 10); do curl -ksS --fail -o /dev/null https://localhost/ ; done
+      - if: failure()
+        run: docker compose logs --tail 80

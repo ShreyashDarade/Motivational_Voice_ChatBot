@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Talk: Motivational Companion</title>
+  <meta name="description" content="Talk or type about what you are facing, using your own Gemini or OpenAI key.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/app/assets/icons/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/shared/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/design-tokens.css">
+  <link rel="stylesheet" href="/app/styles/base.css">
+  <link rel="stylesheet" href="/app/styles/setup.css">
+  <link rel="stylesheet" href="/app/styles/talk.css">
+  <link rel="stylesheet" href="/shared/motion/motion.css">
+  <link rel="stylesheet" href="/app/styles/call-motion.css">
+  <script type="module" src="/app/src/main.js"></script>
+</head>
+<body>
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <header class="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <a href="/">Companion</a>
+    <nav aria-label="Main">
+      <button type="button" data-view="talks">Talks</button>
+      <button type="button" data-view="setup">Voice</button>
+      <button type="button" data-help aria-expanded="false" aria-controls="help">Get help now</button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="help" id="help" aria-labelledby="help-title" hidden>
+      <h2 id="help-title">Talk to a person now</h2>
+      <p>If you might hurt yourself or you're in danger, call your local emergency number. This companion is an AI and can't keep you safe. A trained person can talk with you right now, for free in most countries.</p>
+      <div><a class="pill" href="https://findahelpline.com/" target="_blank" rel="noreferrer">Find a helpline</a><button class="text" type="button" id="help-close">Close</button></div>
+    </section>
+    <div class="notice" id="notice" role="alert" hidden><span id="notice-text"></span><button class="text" type="button" id="notice-close">Close</button></div>
+
+    <section class="stage" id="view-setup" aria-label="Setup">
+      <div class="ask" data-ask="provider">
+        <h1 tabindex="-1" data-live>Gemini or OpenAI?</h1>
+        <div class="answers">
+          <button class="answer" type="button" data-provider="gemini"><img src="/app/assets/icons/gemini.svg" alt="">Google Gemini</button>
+          <button class="answer" type="button" data-provider="openai"><img src="/app/assets/icons/openai.svg" alt="" data-ink>OpenAI</button>
+        </div>
+        <p class="note">The companion speaks through one of them, on your own key. They bill you for what you use.</p>
+      </div>
+
+      <form class="ask" data-ask="key" novalidate hidden>
+        <h1 tabindex="-1"><label for="key">Paste your <span id="key-name">Gemini</span> key</label></h1>
+        <input class="key" id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Key" aria-describedby="key-error key-note">
+        <p class="error" id="key-error" role="alert"></p>
+        <div class="key-row"><button class="pill" type="submit" id="key-check">Continue</button><a id="key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get a Gemini key</a></div>
+        <p class="note" id="key-note">It stays in this tab until you close it. Our server passes it on and never saves it. <a href="/privacy.html">Privacy</a></p>
+        <div class="ask__back"><button class="text" type="button" data-back="provider">Back</button></div>
+      </form>
+
+      <div class="ask" data-ask="model" hidden>
+        <h1 tabindex="-1" data-live>Choose a voice model</h1>
+        <div class="answers models" id="models"></div>
+        <div class="ask__back"><button class="text" type="button" data-back="key">Back</button></div>
+      </div>
+
+      <form class="ask" data-ask="voice" hidden>
+        <h1 tabindex="-1" id="voice-title" data-live>Tap a voice to hear it</h1>
+        <div class="voices" id="voices" role="radiogroup" aria-labelledby="voice-title"></div>
+        <div class="ready">
+          <button class="pill" type="submit">Start talking</button>
+          <button class="text" type="button" id="go-type">Type instead</button>
+          <button class="text" type="button" data-back="model">Back</button>
+          <label>Typed replies by <select id="chat-model"></select></label>
+        </div>
+      </form>
+    </section>
+
+    <section class="talk" id="view-talk" aria-label="Your talk" hidden>
+      <h1 class="sr">Your talk</h1>
+      <div class="lines" id="log" role="region" aria-label="What was said" tabindex="0"></div>
+      <div class="desk" id="desk">
+        <div class="keys" id="keys">
+          <button class="pill" type="button" id="call-start"><span class="icon mic"></span>Talk</button>
+          <button class="text" type="button" id="type-open">Type instead</button>
+        </div>
+        <div class="callbar" id="callbar" role="group" aria-label="Call" hidden>
+          <div class="callbar__who"><b id="call-voice"></b><time id="call-time">0:00</time><p role="status" id="status"></p></div>
+          <canvas class="trace" id="trace" aria-hidden="true"></canvas>
+          <button type="button" id="call-mute" aria-label="Mute" aria-pressed="false"><span class="icon mic-off"></span></button>
+          <button type="button" id="call-type" aria-label="Type a message" aria-pressed="false"><span class="icon board"></span></button>
+          <button class="end" type="button" id="call-end" aria-label="End call"><span class="icon hang"></span></button>
+        </div>
+        <form class="type" id="composer" hidden>
+          <label class="sr" for="text">Message</label>
+          <textarea id="text" rows="1" maxlength="4000" placeholder="Type what you are facing" dir="auto"></textarea>
+          <button class="text" type="submit" id="send">Send</button>
+          <button class="text" type="button" id="type-close">Talk instead</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="stage" id="view-talks" aria-label="Past talks" hidden>
+      <div class="talks">
+        <h1 tabindex="-1">Past talks</h1>
+        <p class="note" id="past-empty">Nothing here yet. What you say is saved in this browser only, and you can delete it here.</p>
+        <ul class="past" id="past"></ul>
+        <div class="key-row"><button class="pill" type="button" id="new-talk">New talk</button><button class="text" type="button" id="past-clear" hidden>Delete all talks</button></div>
+      </div>
+    </section>
+    <p class="sr" id="announce" aria-live="polite"></p>
+  </main>
+  <noscript>This page needs JavaScript to run the conversation.</noscript>
+</body>
+</html>

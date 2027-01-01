@@ -1,0 +1,12 @@
+.pill { transition: translate .5s cubic-bezier(.34, 1.56, .64, 1), transform .15s var(--ease), opacity .15s; }
+.pill:hover, .callbar button:hover { transition-duration: .12s, .15s, .15s; }
+
+.lines.reading .word { color: inherit; animation: none; }
+/* Lines soften with distance, and sharpen when you scroll back to read */
+.line { transition: color .5s var(--ease), filter .6s var(--ease), opacity .6s var(--ease); }
+.lines:not(.reading, :hover, :focus-visible) .line.far { filter: blur(1.6px); }
+
+/* The call grows out of its button */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 1; } :root[data-closing]::view-transition-old(root) { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .lines .line.far { filter: none !important; } }

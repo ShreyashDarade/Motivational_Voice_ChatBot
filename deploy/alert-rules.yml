@@ -1,0 +1,28 @@
+groups:
+  - name: companion
+    rules:
+      - alert: InstanceDown
+        expr: up{job="companion"} == 0
+        for: 1m
+        annotations: { summary: "{{ $labels.instance }} is down. Calls have moved to the other instance." }
+      - alert: ProviderFailing
+        expr: sum by (provider) (rate(live_calls_total{outcome="provider_down"}[5m])) / sum by (provider) (rate(live_calls_total[5m])) > 0.05
+        for: 5m
+        annotations: { summary: "Over 5% of {{ $labels.provider }} calls fail. Check the provider's status page." }
+      - alert: OurFault
+        expr: increase(live_calls_total{outcome="internal"}[10m]) > 0 or sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.01
+        annotations: { summary: "Errors from our own code. Roll back if a release just went out." }
+      - alert: SlowReplies
+        expr: histogram_quantile(0.95, sum by (provider, le) (rate(voice_latency_seconds_bucket[10m]))) > 3
+        for: 10m
+        annotations: { summary: "Slowest 5% of {{ $labels.provider }} replies take over 3 s." }
+      - alert: SafetyCheckDown
+        expr: sum by (provider) (increase(guardrail_unavailable_total[10m])) > 5
+        annotations: { summary: "The {{ $labels.provider }} safety check keeps failing. Patterns and prompts still protect people, but fix this first." }
+      - alert: InstructionsLeaking
+        expr: increase(guardrail_actions_total{action="leak"}[1h]) > 3
+        annotations: { summary: "The leak guard is firing. Someone may have found a way round the prompt." }
+      - alert: NearlyFull
+        expr: sum(live_calls_active) > 0.7 * sum(live_calls_capacity)
+        for: 5m
+        annotations: { summary: "Calls are over 70% of capacity. Add an instance." }

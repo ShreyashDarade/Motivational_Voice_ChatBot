@@ -1,0 +1,15 @@
+/* Black on white everywhere except a call, where the night sky brings the only colour. docs/DESIGN.md */
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url("/shared/fonts/mona-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url("/shared/fonts/mona-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Anek; font-weight: 400 700; font-display: swap; src: url("/shared/fonts/anek-devanagari.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC; }
+:root {
+  --room: #ffffff; --ink: #0b0b0c; --soft: #5f6166; --faint: #83858b; --line: #dcdde0; --fill: #f1f1f3;
+  --strong: #0b0b0c; --on-strong: #ffffff; --alert: #c02617; --help: #ffe9cf; --on-help: #2b1a0a;
+  --gut: clamp(20px, 6vw, 96px); --ease: cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --room: #0b0b0c; --ink: #f5f5f7; --soft: #a5a7ad; --faint: #72747a; --line: #2b2c30; --fill: #1b1c1f; --strong: #f5f5f7; --on-strong: #0b0b0c; --alert: #ff9d8c; --help: #33200e; --on-help: #ffe9cf; }
+}
+body[data-call], .night { --room: #070d14; --ink: #ffffff; --soft: #d6d8dc; --faint: rgb(255 255 255 / .6); --line: rgb(255 255 255 / .24); --fill: rgb(255 255 255 / .14); --strong: #ffffff; --on-strong: #0b0b0c; --alert: #ffc0b3; }
